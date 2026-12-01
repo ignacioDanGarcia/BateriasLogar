@@ -1,0 +1,14 @@
+.git/
+.vs/
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+**/*.userosscache
+**/*.sln.docstates
+**/Properties/launchSettings.json
+**/appsettings.Development.json
+**/TestResults/
+**/*.tmp
+**/*.temp
+**/*~
