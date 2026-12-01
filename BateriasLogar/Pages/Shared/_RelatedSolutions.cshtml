@@ -1,0 +1,17 @@
+@{
+    var currentPath = Context.Request.Path.Value ?? "/";
+    var related = SiteNav.Items.First(i => i.Title == "Soluciones").VisibleChildren
+        .Where(c => c.Page != currentPath).ToList();
+}
+
+<section class="section section--gray" aria-labelledby="relacionadas-titulo">
+    <div class="container">
+        <h2 id="relacionadas-titulo" class="section-title">Otras soluciones</h2>
+        <ul class="related-list">
+            @foreach (var item in related)
+            {
+                <li><a class="btn-logar btn-logar--outline" href="@item.Page">@item.Title</a></li>
+            }
+        </ul>
+    </div>
+</section>

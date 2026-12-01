@@ -1,0 +1,70 @@
+@page "/empresa"
+@model BateriasLogar.Pages.EmpresaModel
+@{
+    ViewData["Title"] = "La empresa: más de 60 años de experiencia";
+    ViewData["Description"] = "Baterías Logar tiene más de 60 años de experiencia en el rubro: baterías estándar para autos y motos, fabricación industrial a medida e instalación a domicilio. Trabajamos en conjunto con Baterías Mito.";
+}
+
+<partial name="_PageHero" model="@(new PageHeroModel(
+    "La empresa",
+    "Más de 60 años de experiencia en baterías",
+    "Baterías Logar comercializa baterías para vehículos y fabrica baterías industriales personalizadas, para particulares y para empresas.",
+    "~/img/opt/local-1000.jpg", "Frente del local de Baterías Logar en Martínez", 1000, 750,
+    "Consultar por WhatsApp", SiteInfo.WhatsAppUrl()))" />
+
+<section class="section section--white" aria-labelledby="que-hacemos">
+    <div class="container">
+        <span class="eyebrow">Qué hacemos</span>
+        <h2 id="que-hacemos" class="section-title">Dos líneas de trabajo</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <article class="card-logar info-card">
+                    <h3>Baterías para autos, camionetas y motos</h3>
+                    <p>Comercializamos baterías estándar para automotores, camionetas, motocicletas y otros vehículos, con asesoramiento y la posibilidad de instalación a domicilio.</p>
+                    <p><a href="/soluciones/automotores">Automotores</a> · <a href="/soluciones/motocicletas">Motocicletas</a></p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6">
+                <article class="card-logar info-card">
+                    <h3>Fabricación industrial a medida</h3>
+                    <p>En el segmento industrial fabricamos baterías personalizadas y trabajamos con soluciones de tracción, estacionarias y de ciclo profundo.</p>
+                    <p><a href="/soluciones/industriales">Industria</a> · <a href="/soluciones/ciclo-profundo">Ciclo profundo</a></p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--gray" id="trayectoria" aria-labelledby="trayectoria-titulo">
+    <div class="container split split--center">
+        <div class="trayectoria__badge" aria-hidden="true">
+            <span class="trayectoria__number">+60</span>
+            <span class="trayectoria__label">años de experiencia</span>
+        </div>
+        <div class="split__text">
+            <span class="eyebrow">Trayectoria</span>
+            <h2 id="trayectoria-titulo" class="section-title">Experiencia en el rubro</h2>
+            <p>Baterías Logar cuenta con más de seis décadas de experiencia en el rubro de las baterías. Atendemos a particulares y a empresas, con soluciones para vehículos y para aplicaciones industriales.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section--white" aria-labelledby="mito-titulo">
+    <div class="container split">
+        <div class="split__text">
+            <span class="eyebrow">Trabajo conjunto</span>
+            <h2 id="mito-titulo" class="section-title">Junto a Baterías Mito</h2>
+            <p>Trabajamos en conjunto con Baterías Mito. Podés conocer su propuesta en su sitio web.</p>
+            <a class="btn-logar btn-logar--outline" href="@SiteInfo.MitoUrl" target="_blank" rel="noopener noreferrer">Visitar bateriasmito.com.ar</a>
+        </div>
+        <div class="note-box">
+            <h3 class="h5">Visitanos</h3>
+            <p class="mb-0">@SiteInfo.Address.</p>
+        </div>
+    </div>
+</section>
+
+<partial name="_CtaBand" model="@(new CtaBandModel(
+    "¿Querés consultarnos?",
+    "Escribinos por WhatsApp y te respondemos.",
+    "Consultar por WhatsApp", SiteInfo.WhatsAppUrl()))" />

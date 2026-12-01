@@ -1,0 +1,41 @@
+@* Las cuatro prestaciones de revisión y asesoramiento, reutilizadas en inicio, automotores y la página de servicios. *@
+@model bool
+
+<div class="row g-4 service-grid">
+    <div class="col-12 col-md-6">
+        <article class="card-logar service-card">
+            <span class="service-card__num" aria-hidden="true">1</span>
+            <h3>Revisión del alternador y del arranque</h3>
+            <p>Revisamos el alternador y el sistema de arranque de tu vehículo para identificar problemas de carga o de arranque que puedan afectar el funcionamiento de la batería. Es parte de nuestro asesoramiento.</p>
+            @if (Model)
+            {
+                <a class="btn-logar btn-logar--red" href="@SiteInfo.WhatsAppUrl(SiteInfo.RevisionMessage)" target="_blank" rel="noopener noreferrer">Consultar por una revisión</a>
+            }
+        </article>
+    </div>
+    <div class="col-12 col-md-6">
+        <article class="card-logar service-card">
+            <span class="service-card__num" aria-hidden="true">2</span>
+            <h3>Servicio de carga de baterías</h3>
+            <p>No toda batería con problemas necesita reemplazo. Si está descargada y su estado permite recuperarla con una carga, ofrecemos el servicio de carga, que demora entre 1 y 2 días hábiles. Primero evaluamos su estado: no todas las baterías se pueden recuperar y la carga no repara baterías deterioradas.</p>
+            @if (Model)
+            {
+                <a class="btn-logar btn-logar--red" href="@SiteInfo.WhatsAppUrl(SiteInfo.CargaMessage)" target="_blank" rel="noopener noreferrer">Consultar por el servicio de carga</a>
+            }
+        </article>
+    </div>
+    <div class="col-12 col-md-6">
+        <article class="card-logar service-card">
+            <span class="service-card__num" aria-hidden="true">3</span>
+            <h3>Recepción de baterías usadas</h3>
+            <p>Cuando comprás una batería nueva, podés entregar la anterior para que sea destinada a reciclaje. Es una forma de cuidar el ambiente: nosotros recibimos y derivamos las baterías usadas.</p>
+        </article>
+    </div>
+    <div class="col-12 col-md-6">
+        <article class="card-logar service-card">
+            <span class="service-card__num" aria-hidden="true">4</span>
+            <h3>Asesoramiento honesto</h3>
+            <p>Si el problema no está en la batería, el alternador ni el arranque y corresponde a otra falla del vehículo, te orientamos para que consultes a un mecánico. Buscamos la solución adecuada, no venderte una batería que no necesitás.</p>
+        </article>
+    </div>
+</div>

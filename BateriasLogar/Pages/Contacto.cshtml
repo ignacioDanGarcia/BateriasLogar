@@ -1,0 +1,82 @@
+@page "/contacto"
+@model BateriasLogar.Pages.ContactoModel
+@{
+    ViewData["Title"] = "Contacto";
+    ViewData["Description"] = "Contactá a Baterías Logar por WhatsApp (11-4084-6920) o por email, o visitanos en Av. Fondo de la Legua 2594, Martínez. Consultas, cotizaciones e instalación a domicilio.";
+}
+
+@section Head {
+    <partial name="_LocalBusinessJsonLd" />
+}
+
+<section class="section section--dark">
+    <div class="container">
+        <span class="eyebrow">Contacto</span>
+        <h1 class="contact-title">Consultanos o visitanos en el local</h1>
+        <p class="hero__lead">Elegí el motivo de tu consulta y escribinos por WhatsApp con el mensaje ya armado, o escribinos por email.</p>
+        <div class="hero__actions">
+            <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <a class="btn-logar btn-logar--outline" href="@SiteInfo.EmailUrl">Escribir por email</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--white" aria-labelledby="motivos">
+    <div class="container">
+        <h2 id="motivos" class="section-title">¿Sobre qué querés consultar?</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar info-card">
+                    <h3>Automotores</h3>
+                    <p>Baterías para autos y camionetas.</p>
+                    <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.AutomotorMessage)" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar info-card">
+                    <h3>Motocicletas</h3>
+                    <p>Baterías para motos.</p>
+                    <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.MotoMessage)" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar info-card">
+                    <h3>Industria</h3>
+                    <p>Fabricación a medida, tracción y ciclo profundo.</p>
+                    <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)" target="_blank" rel="noopener noreferrer">Solicitar cotización</a>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar info-card">
+                    <h3>Instalación a domicilio</h3>
+                    <p>En Gran Buenos Aires y CABA.</p>
+                    <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.InstalacionMessage)" target="_blank" rel="noopener noreferrer">Consultar instalación</a>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--gray" aria-labelledby="datos">
+    <div class="container split">
+        <div class="split__text">
+            <h2 id="datos" class="section-title">Datos de contacto</h2>
+            <ul class="site-footer__list contact-list">
+                <li><strong>WhatsApp:</strong> <a href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer">@SiteInfo.WhatsAppDisplay</a></li>
+                <li><strong>Email:</strong> <a href="@SiteInfo.EmailUrl">@SiteInfo.Email</a></li>
+                <li><strong>Local:</strong> @SiteInfo.Address (<a href="@SiteInfo.MapsUrl" target="_blank" rel="noopener noreferrer">ver en Google Maps</a>)</li>
+                <li><strong>Redes:</strong> <a href="@SiteInfo.FacebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="@SiteInfo.InstagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="note-box">
+            <h3 class="h5">Horarios de atención</h3>
+            <dl class="hours mb-0">
+                @foreach (var (days, hours) in SiteInfo.Hours)
+                {
+                    <dt>@days</dt>
+                    <dd>@hours</dd>
+                }
+            </dl>
+        </div>
+    </div>
+</section>

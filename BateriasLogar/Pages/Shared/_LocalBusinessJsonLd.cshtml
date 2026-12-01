@@ -1,0 +1,49 @@
+@using System.Text.Json
+@{
+    var data = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "LocalBusiness",
+        ["name"] = SiteInfo.Name,
+        ["url"] = SiteInfo.SiteUrl + "/",
+        ["image"] = SiteInfo.SiteUrl + "/img/logo_logar.png",
+        ["telephone"] = "+" + SiteInfo.WhatsAppNumber,
+        ["email"] = SiteInfo.Email,
+        ["address"] = new Dictionary<string, object>
+        {
+            ["@type"] = "PostalAddress",
+            ["streetAddress"] = "Av. Fondo de la Legua 2594",
+            ["addressLocality"] = "Martínez",
+            ["addressRegion"] = "Provincia de Buenos Aires",
+            ["postalCode"] = "B1640EEU",
+            ["addressCountry"] = "AR"
+        },
+        ["openingHoursSpecification"] = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@type"] = "OpeningHoursSpecification",
+                ["dayOfWeek"] = new[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" },
+                ["opens"] = "08:00",
+                ["closes"] = "17:00"
+            },
+            new Dictionary<string, object>
+            {
+                ["@type"] = "OpeningHoursSpecification",
+                ["dayOfWeek"] = "Saturday",
+                ["opens"] = "08:30",
+                ["closes"] = "12:30"
+            }
+        },
+        ["geo"] = new Dictionary<string, object>
+        {
+            ["@type"] = "GeoCoordinates",
+            ["latitude"] = SiteInfo.Latitude,
+            ["longitude"] = SiteInfo.Longitude
+        },
+        ["hasMap"] = SiteInfo.MapsUrl,
+        ["sameAs"] = new[] { SiteInfo.FacebookUrl, SiteInfo.InstagramUrl },
+        ["areaServed"] = new[] { "Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires" }
+    };
+}
+<script type="application/ld+json">@Html.Raw(JsonSerializer.Serialize(data))</script>

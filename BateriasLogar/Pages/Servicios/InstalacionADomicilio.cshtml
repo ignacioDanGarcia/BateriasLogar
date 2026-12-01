@@ -1,0 +1,54 @@
+@page "/servicios/instalacion-a-domicilio"
+@model BateriasLogar.Pages.Servicios.InstalacionADomicilioModel
+@{
+    ViewData["Title"] = "Instalación de baterías a domicilio en GBA y CABA";
+    ViewData["Description"] = "Consultá por la instalación de tu batería a domicilio en Gran Buenos Aires y CABA. Escribinos por WhatsApp con tu localidad y los datos de tu vehículo.";
+}
+
+<partial name="_PageHero" model="@(new PageHeroModel(
+    "Servicio",
+    "Instalación de baterías a domicilio en Gran Buenos Aires y CABA",
+    "Si no podés acercarte al local, consultanos por la instalación a domicilio. Indicanos tu localidad y confirmamos si llegamos a tu zona.",
+    "~/img/bateriauno.jpg", "Colocación de una batería en el vano motor de un vehículo", 600, 365,
+    "Consultar instalación", SiteInfo.WhatsAppUrl(SiteInfo.InstalacionMessage)))" />
+
+<section class="section section--white" aria-labelledby="cobertura">
+    <div class="container">
+        <span class="eyebrow">Cobertura</span>
+        <h2 id="cobertura" class="section-title">Gran Buenos Aires y CABA</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <article class="card-logar info-card">
+                    <h3>Dónde instalamos</h3>
+                    <p>Ofrecemos instalación a domicilio en Gran Buenos Aires y en la Ciudad Autónoma de Buenos Aires. Para otras zonas no tenemos cobertura confirmada.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6">
+                <article class="card-logar info-card">
+                    <h3>Si preferís, visitanos</h3>
+                    <p>También podés acercarte al local: @SiteInfo.Address.</p>
+                    <p><a href="/contacto">Ver horarios y datos de contacto</a></p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--gray" aria-labelledby="como-consultar">
+    <div class="container">
+        <span class="eyebrow">Cómo consultar</span>
+        <h2 id="como-consultar" class="section-title">Tres pasos simples</h2>
+        <ol class="steps">
+            <li>Escribinos por WhatsApp al <strong>@SiteInfo.WhatsAppDisplay</strong> e indicanos tu localidad.</li>
+            <li>Contanos la marca, el modelo y el año de tu vehículo.</li>
+            <li>Te confirmamos si llegamos a tu zona y coordinamos los detalles del servicio.</li>
+        </ol>
+    </div>
+</section>
+
+<partial name="_CtaBand" model="@(new CtaBandModel(
+    "Consultá por la instalación en tu zona",
+    "Escribinos por WhatsApp e indicanos tu localidad.",
+    "Consultar instalación", SiteInfo.WhatsAppUrl(SiteInfo.InstalacionMessage)))" />
+
+<partial name="_RelatedSolutions" />

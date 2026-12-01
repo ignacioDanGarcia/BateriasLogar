@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+@inject IWebHostEnvironment Env
+<html lang="es-AR">
+@{
+    var title = ViewData["Title"] as string;
+    var fullTitle = string.IsNullOrWhiteSpace(title) ? SiteInfo.Name : $"{title} | {SiteInfo.Name}";
+    var description = ViewData["Description"] as string
+        ?? "Baterías Logar: baterías para autos, camionetas y motos, fabricación de baterías industriales a medida e instalación a domicilio en Gran Buenos Aires y CABA.";
+    var currentPath = Context.Request.Path.Value ?? "/";
+    var ogImage = $"{Context.Request.Scheme}://{Context.Request.Host}{Url.Content("~/img/logo_logar.png")}";
+    var noIndex = ViewData["NoIndex"] is true;
+    var canonical = Env.IsDevelopment() || noIndex ? null : SiteInfo.SiteUrl + (currentPath == "/" ? "/" : currentPath.TrimEnd('/'));
+}
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@fullTitle</title>
+    <meta name="description" content="@description" />
+    @if (noIndex)
+    {
+        <meta name="robots" content="noindex" />
+    }
+    @if (canonical is not null)
+    {
+        <link rel="canonical" href="@canonical" />
+        <meta property="og:url" content="@canonical" />
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="@SiteInfo.Name" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:image" content="@ogImage" />
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+        <div class="container site-header__bar">
+            <a class="site-header__brand" asp-page="/Index" aria-label="Baterías Logar, ir al inicio">
+                <img src="~/img/logo_logar.png" width="89" height="50" alt="Baterías Logar" />
+            </a>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+                <svg class="nav-toggle__burger" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="nav-toggle__close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+
+            <nav class="site-nav" id="primary-nav" aria-label="Principal">
+                <ul class="site-nav__list">
+                    @{ var ddIndex = 0; }
+                    @foreach (var item in SiteNav.Items.Where(i => i.IsVisible))
+                    {
+                        if (item.HasChildren)
+                        {
+                            var ddId = $"dropdown-{ddIndex++}";
+                            <li class="site-nav__item has-dropdown">
+                                <button type="button" class="site-nav__link site-nav__toggle" aria-expanded="false" aria-controls="@ddId">
+                                    @item.Title
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+                                </button>
+                                <ul class="dropdown-logar" id="@ddId">
+                                    @foreach (var child in item.VisibleChildren)
+                                    {
+                                        <li><a class="dropdown-logar__link" href="@child.Page" aria-current="@(child.Page == currentPath ? "page" : null)">@child.Title</a></li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="site-nav__item">
+                                <a class="site-nav__link" href="@item.Page" aria-current="@(item.Page == currentPath ? "page" : null)">@item.Title</a>
+                            </li>
+                        }
+                    }
+                </ul>
+                <a class="btn-logar btn-logar--yellow site-nav__cta" href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div>
+                <p class="site-footer__title">@SiteInfo.Name</p>
+                <p>Baterías para autos, camionetas y motos, y fabricación de baterías industriales a medida. Más de 60 años de experiencia en el rubro.</p>
+                <p>@SiteInfo.Address</p>
+            </div>
+            <div>
+                <p class="site-footer__title">Navegación</p>
+                <ul class="site-footer__list">
+                    @foreach (var item in SiteNav.Items.Where(i => i.IsVisible))
+                    {
+                        if (item.HasChildren)
+                        {
+                            foreach (var child in item.VisibleChildren)
+                            {
+                                <li><a href="@child.Page">@child.Title</a></li>
+                            }
+                        }
+                        else
+                        {
+                            <li><a href="@item.Page">@item.Title</a></li>
+                        }
+                    }
+                </ul>
+            </div>
+            <div>
+                <p class="site-footer__title">Contacto</p>
+                <ul class="site-footer__list">
+                    <li>WhatsApp: <a href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer">@SiteInfo.WhatsAppDisplay</a></li>
+                    <li>Email: <a href="@SiteInfo.EmailUrl">@SiteInfo.Email</a></li>
+                    <li><a href="@SiteInfo.MapsUrl" target="_blank" rel="noopener noreferrer">Cómo llegar (Google Maps)</a></li>
+                    <li><a href="@SiteInfo.FacebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                    <li><a href="@SiteInfo.InstagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                </ul>
+                <p class="site-footer__mito">Trabajamos en conjunto con <a href="@SiteInfo.MitoUrl" target="_blank" rel="noopener noreferrer">Baterías Mito</a>.</p>
+            </div>
+        </div>
+        <div class="container site-footer__legal">
+            <span>&copy; @DateTime.Now.Year @SiteInfo.Name</span>
+            <a asp-page="/Privacy">Privacidad</a>
+        </div>
+    </footer>
+
+    <a class="whatsapp-float" href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2z" /><circle cx="8" cy="12" r="1.3" fill="#FFC928" /><circle cx="12" cy="12" r="1.3" fill="#FFC928" /><circle cx="16" cy="12" r="1.3" fill="#FFC928" /></svg>
+    </a>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

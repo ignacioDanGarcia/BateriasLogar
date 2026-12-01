@@ -1,0 +1,57 @@
+@page "/soluciones/ciclo-profundo"
+@model BateriasLogar.Pages.Soluciones.CicloProfundoModel
+@{
+    ViewData["Title"] = "Baterías de ciclo profundo y estacionarias";
+    ViewData["Description"] = "Baterías de ciclo profundo para embarcaciones, carros de golf, lavadoras de piso y energía solar y eólica. Consultá por tu aplicación y solicitá cotización.";
+}
+
+<partial name="_PageHero" model="@(new PageHeroModel(
+    "Ciclo profundo",
+    "Baterías de ciclo profundo y estacionarias",
+    "Baterías de ciclo profundo (Deep Cycle) para vehículos eléctricos y otras aplicaciones. Consultanos por tu caso y solicitá tu cotización.",
+    "~/img/opt/cicloprofundo-800.jpg", "Batería de ciclo profundo con el rótulo de Baterías Logar", 800, 513,
+    "Solicitar cotización", SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)))" />
+
+<section class="section section--white" aria-labelledby="que-ofrecemos">
+    <div class="container">
+        <span class="eyebrow">Qué ofrecemos</span>
+        <h2 id="que-ofrecemos" class="section-title">Para aplicaciones de uso exigente</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <article class="card-logar info-card">
+                    <h3>Ciclo profundo (Deep Cycle)</h3>
+                    <p>Baterías para vehículos eléctricos con placas planas y separadores especiales con fibra de vidrio.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6">
+                <article class="card-logar info-card">
+                    <h3>Estacionarias</h3>
+                    <p>También trabajamos con soluciones estacionarias, según la aplicación. Consultanos tu caso.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--dark" aria-labelledby="aplicaciones">
+    <div class="container">
+        <span class="eyebrow">Aplicaciones</span>
+        <h2 id="aplicaciones" class="section-title">Dónde se utilizan</h2>
+        <ul class="check-list">
+            <li>Embarcaciones</li>
+            <li>Carros de golf</li>
+            <li>Escaleras eléctricas</li>
+            <li>Lavadoras de piso</li>
+            <li>Energía solar y eólica</li>
+            <li>Arranque de locomotoras</li>
+        </ul>
+        <p>Si necesitás una solución a medida para un equipo industrial, conocé también nuestra <a href="/soluciones/industriales">fabricación personalizada</a>.</p>
+    </div>
+</section>
+
+<partial name="_CtaBand" model="@(new CtaBandModel(
+    "Consultanos por tu aplicación",
+    "Contanos para qué equipo la necesitás y te respondemos por WhatsApp.",
+    "Solicitar cotización", SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)))" />
+
+<partial name="_RelatedSolutions" />

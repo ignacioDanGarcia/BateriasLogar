@@ -1,0 +1,82 @@
+@page "/soluciones/automotores"
+@model BateriasLogar.Pages.Soluciones.AutomotoresModel
+@{
+    ViewData["Title"] = "Baterías para autos y camionetas";
+    ViewData["Description"] = "Baterías de arranque para autos, camionetas y vehículos de trabajo. Consultá por WhatsApp con la marca, el modelo y el año de tu vehículo. Instalación a domicilio en GBA y CABA.";
+}
+
+<partial name="_PageHero" model="@(new PageHeroModel(
+    "Automotores y camionetas",
+    "Baterías para autos, camionetas y vehículos de trabajo",
+    "Comercializamos baterías de arranque estándar para vehículos livianos y de línea pesada. Consultanos con la marca, el modelo y el año de tu vehículo y te orientamos.",
+    "~/img/bateriauno.jpg", "Colocación de una batería en el vano motor de un vehículo", 600, 365,
+    "Consultar por WhatsApp", SiteInfo.WhatsAppUrl(SiteInfo.AutomotorMessage)))" />
+
+<section class="section section--white" aria-labelledby="que-ofrecemos">
+    <div class="container">
+        <span class="eyebrow">Qué ofrecemos</span>
+        <h2 id="que-ofrecemos" class="section-title">Una batería adecuada para tu vehículo</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Baterías de arranque</h3>
+                    <p>Baterías estándar para autos, camionetas y otros vehículos livianos, y también para línea pesada.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Asesoramiento</h3>
+                    <p>Te ayudamos a elegir la batería que corresponde a tu vehículo, en el local o por WhatsApp.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Instalación a domicilio</h3>
+                    <p>Podés consultar por la instalación a domicilio en Gran Buenos Aires y CABA, indicando tu localidad.</p>
+                    <p><a class="btn-logar btn-logar--outline" href="@SiteInfo.WhatsAppUrl(SiteInfo.InstalacionMessage)" target="_blank" rel="noopener noreferrer">Consultar instalación</a></p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--gray" aria-labelledby="revision-auto">
+    <div class="container">
+        <span class="eyebrow">Revisión y asesoramiento</span>
+        <h2 id="revision-auto" class="section-title">Primero revisamos, después te recomendamos</h2>
+        <p class="section-lead">Antes de cambiar la batería de tu vehículo, consultanos: no siempre hace falta una nueva.</p>
+        <partial name="_ServiciosAsesoramiento" model="false" />
+        <div class="service-actions">
+            <a class="btn-logar btn-logar--red" href="@SiteInfo.WhatsAppUrl(SiteInfo.RevisionMessage)" target="_blank" rel="noopener noreferrer">Consultar por una revisión</a>
+            <a class="btn-logar btn-logar--red" href="@SiteInfo.WhatsAppUrl(SiteInfo.CargaMessage)" target="_blank" rel="noopener noreferrer">Consultar por el servicio de carga</a>
+            <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.BateriaNuevaMessage)" target="_blank" rel="noopener noreferrer">Necesito una batería nueva</a>
+            <a class="btn-logar btn-logar--outline" href="/servicios/revision-carga-y-asesoramiento">Conocer estos servicios</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--white" aria-labelledby="como-consultar">
+    <div class="container split">
+        <div class="split__text">
+            <span class="eyebrow">Cómo consultar</span>
+            <h2 id="como-consultar" class="section-title">Tres pasos simples</h2>
+            <ol class="steps">
+                <li>Tené a mano la marca, el modelo y el año de tu vehículo.</li>
+                <li>Escribinos por WhatsApp al <strong>@SiteInfo.WhatsAppDisplay</strong>.</li>
+                <li>Te orientamos con la opción adecuada y coordinamos la compra en el local o la instalación a domicilio.</li>
+            </ol>
+        </div>
+        <div class="note-box">
+            <h3 class="h5">Baterías estándar y baterías industriales</h3>
+            <p class="mb-2">Las baterías para vehículos que comercializamos en esta línea son estándar. La fabricación personalizada y a medida está orientada a equipos industriales.</p>
+            <a href="/soluciones/industriales">Conocer la fabricación industrial a medida</a>
+        </div>
+    </div>
+</section>
+
+<partial name="_CtaBand" model="@(new CtaBandModel(
+    "Consultá por la batería de tu vehículo",
+    "Escribinos por WhatsApp con la marca, el modelo y el año.",
+    "Consultar por WhatsApp", SiteInfo.WhatsAppUrl(SiteInfo.AutomotorMessage)))" />
+
+<partial name="_RelatedSolutions" />

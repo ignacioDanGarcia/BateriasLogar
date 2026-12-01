@@ -1,0 +1,59 @@
+@page "/soluciones/motocicletas"
+@model BateriasLogar.Pages.Soluciones.MotocicletasModel
+@{
+    ViewData["Title"] = "Baterías para motocicletas";
+    ViewData["Description"] = "Baterías para motos en Baterías Logar. Consultá por WhatsApp con la marca, el modelo y el año de tu moto o visitanos en el local de Martínez.";
+}
+
+<partial name="_PageHero" model="@(new PageHeroModel(
+    "Motocicletas",
+    "Baterías para motocicletas",
+    "Comercializamos baterías para motos. Consultanos con la marca, el modelo y el año de tu moto y te orientamos para elegir la adecuada.",
+    "~/img/opt/categorias-800.jpg", "Estantes con baterías para motocicletas y otros vehículos en el local de Baterías Logar", 800, 609,
+    "Consultar por WhatsApp", SiteInfo.WhatsAppUrl(SiteInfo.MotoMessage)))" />
+
+<section class="section section--white" aria-labelledby="que-ofrecemos">
+    <div class="container">
+        <span class="eyebrow">Qué ofrecemos</span>
+        <h2 id="que-ofrecemos" class="section-title">Baterías para tu moto, con asesoramiento</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Baterías para motos</h3>
+                    <p>Baterías estándar para motocicletas, que podés consultar por WhatsApp o en el local.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Asesoramiento</h3>
+                    <p>Te ayudamos a identificar la batería que corresponde a tu moto a partir de la marca, el modelo y el año.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Visitanos en el local</h3>
+                    <p>@SiteInfo.Address.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--gray" aria-labelledby="como-consultar">
+    <div class="container">
+        <span class="eyebrow">Cómo consultar</span>
+        <h2 id="como-consultar" class="section-title">Tres pasos simples</h2>
+        <ol class="steps">
+            <li>Tené a mano la marca, el modelo y el año de tu moto.</li>
+            <li>Escribinos por WhatsApp al <strong>@SiteInfo.WhatsAppDisplay</strong>.</li>
+            <li>Te orientamos con la opción adecuada y coordinamos la compra en el local.</li>
+        </ol>
+    </div>
+</section>
+
+<partial name="_CtaBand" model="@(new CtaBandModel(
+    "Consultá por la batería de tu moto",
+    "Escribinos por WhatsApp con la marca, el modelo y el año.",
+    "Consultar por WhatsApp", SiteInfo.WhatsAppUrl(SiteInfo.MotoMessage)))" />
+
+<partial name="_RelatedSolutions" />

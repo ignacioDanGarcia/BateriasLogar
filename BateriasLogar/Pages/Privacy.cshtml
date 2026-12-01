@@ -1,0 +1,83 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Política de Privacidad";
+    ViewData["Description"] = "Política de Privacidad de Baterías Logar: qué datos recibimos cuando nos contactás, para qué los usamos y cómo ejercer tus derechos.";
+}
+
+<section class="section section--white">
+    <div class="container" style="max-width: 800px;">
+        <h1>Política de Privacidad – Baterías Logar</h1>
+        <p><strong>Última actualización:</strong> 1 de diciembre de 2026</p>
+
+        <p>En Baterías Logar nos comprometemos a proteger la privacidad de las personas que visitan nuestro sitio web y se contactan con nosotros. Esta política explica cómo tratamos los datos personales que recibimos y cómo protegemos la información de nuestros clientes y visitantes.</p>
+
+        <h2>1. Responsable de los datos</h2>
+        <p>El responsable del tratamiento de los datos personales es Baterías Logar.</p>
+        <p>
+            <strong>Correo electrónico:</strong> <a href="@SiteInfo.EmailUrl">@SiteInfo.Email</a><br />
+            <strong>Teléfono / WhatsApp:</strong> @SiteInfo.WhatsAppDisplay<br />
+            <strong>Domicilio:</strong> @SiteInfo.Address
+        </p>
+
+        <h2>2. Información que podemos recibir</h2>
+        <p>Podemos recibir información personal cuando una persona decide contactarnos voluntariamente a través de nuestros canales de comunicación.</p>
+        <p>Esta información puede incluir:</p>
+        <ul>
+            <li>Nombre y apellido.</li>
+            <li>Número de teléfono.</li>
+            <li>Dirección de correo electrónico.</li>
+            <li>Localidad o domicilio, cuando sea necesario para coordinar una instalación.</li>
+            <li>Información sobre vehículos, equipos o baterías por las que se solicita asesoramiento.</li>
+            <li>Cualquier otro dato que la persona decida proporcionar durante una consulta.</li>
+        </ul>
+        <p>Nuestro sitio web no requiere crear una cuenta ni realizar registros para navegar por sus contenidos.</p>
+
+        <h2>3. Finalidad del tratamiento de los datos</h2>
+        <p>La información recibida se utiliza exclusivamente para fines relacionados con nuestra actividad comercial y atención al cliente, incluyendo:</p>
+        <ul>
+            <li>Responder consultas comerciales y técnicas.</li>
+            <li>Elaborar cotizaciones.</li>
+            <li>Asesorar sobre baterías y sus aplicaciones.</li>
+            <li>Coordinar instalaciones y servicios a domicilio.</li>
+            <li>Comunicarnos con clientes y potenciales clientes.</li>
+            <li>Atender solicitudes relacionadas con nuestros productos y servicios.</li>
+        </ul>
+        <p>No comercializamos ni vendemos datos personales de nuestros clientes a terceros.</p>
+
+        <h2>4. Canales de comunicación y servicios externos</h2>
+        <p>Baterías Logar ofrece distintos canales para comunicarse con sus clientes, incluyendo WhatsApp, correo electrónico, teléfono, Facebook e Instagram.</p>
+        <p>Al utilizar estos servicios, la información compartida también puede quedar sujeta a las políticas de privacidad y condiciones de las plataformas correspondientes.</p>
+        <p>El visitante puede consultar las políticas de privacidad de dichos proveedores antes de utilizar sus servicios.</p>
+
+        <h2>5. Conservación y seguridad de la información</h2>
+        <p>Adoptamos medidas razonables para proteger la información personal frente a accesos no autorizados, pérdidas, alteraciones o divulgaciones indebidas.</p>
+        <p>Los datos se conservan únicamente durante el tiempo necesario para cumplir con las finalidades para las que fueron recibidos y con las obligaciones legales que pudieran corresponder.</p>
+
+        <h2>6. Cookies y tecnologías de seguimiento</h2>
+        <p>El sitio web no utiliza herramientas propias de publicidad personalizada ni seguimiento publicitario.</p>
+        <p>Los proveedores de alojamiento y los servicios técnicos externos eventualmente utilizados por el sitio pueden procesar información técnica de conexión necesaria para su funcionamiento, mantenimiento y seguridad.</p>
+        <p>Si en el futuro se incorporan herramientas de análisis, publicidad o tecnologías adicionales de seguimiento, esta política será actualizada para informar adecuadamente sobre su utilización.</p>
+
+        <h2>7. Derechos de los titulares de datos</h2>
+        <p>De acuerdo con la Ley Nacional N.º 25.326 de Protección de Datos Personales, toda persona tiene derecho a solicitar información sobre sus datos personales, así como también solicitar su acceso, rectificación, actualización o supresión cuando corresponda.</p>
+        <p>Para ejercer estos derechos, podés comunicarte con nosotros a través de:</p>
+        <p><strong>Correo electrónico:</strong> <a href="@SiteInfo.EmailUrl">@SiteInfo.Email</a></p>
+        <p>El derecho de acceso puede ejercerse gratuitamente cada seis meses, salvo que exista un interés legítimo. Los plazos legales de respuesta son de diez días corridos para el acceso y cinco días hábiles para la rectificación o supresión, cuando corresponda.</p>
+        <p>La Agencia de Acceso a la Información Pública (AAIP) es el organismo de control de la Ley 25.326. Las personas pueden presentar denuncias ante dicho organismo cuando consideren que sus derechos de protección de datos personales no han sido respetados.</p>
+        <p>Más información: <a href="https://www.argentina.gob.ar/aaip/datospersonales" target="_blank" rel="noopener noreferrer">https://www.argentina.gob.ar/aaip/datospersonales</a></p>
+
+        <h2>8. Modificaciones de esta política</h2>
+        <p>Baterías Logar se reserva el derecho de actualizar esta Política de Privacidad cuando resulte necesario, por cambios en sus servicios, funcionalidades del sitio web o disposiciones legales aplicables.</p>
+        <p>Cualquier modificación será publicada en esta misma sección.</p>
+
+        <hr />
+        <p>
+            <strong>Baterías Logar</strong><br />
+            Fabricación, comercialización y asesoramiento especializado en baterías.<br />
+            WhatsApp: @SiteInfo.WhatsAppDisplay<br />
+            Correo electrónico: <a href="@SiteInfo.EmailUrl">@SiteInfo.Email</a>
+        </p>
+    </div>
+</section>
+

@@ -1,0 +1,13 @@
+@model CtaBandModel
+
+<section class="section section--yellow" aria-labelledby="cta-titulo">
+    <div class="container split split--center">
+        <div class="split__text">
+            <h2 id="cta-titulo" class="section-title">@Model.Title</h2>
+            <p>@Model.Text</p>
+        </div>
+        <div class="split__action">
+            <a class="btn-logar btn-logar--red" href="@Model.CtaUrl" target="_blank" rel="noopener noreferrer">@Model.CtaText</a>
+        </div>
+    </div>
+</section>

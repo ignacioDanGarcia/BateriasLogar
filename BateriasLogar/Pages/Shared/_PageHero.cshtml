@@ -1,0 +1,17 @@
+@model PageHeroModel
+
+<section class="hero section--dark">
+    <div class="container hero__grid">
+        <div class="hero__text">
+            <span class="eyebrow">@Model.Eyebrow</span>
+            <h1>@Model.Title</h1>
+            <p class="hero__lead">@Model.Lead</p>
+            <div class="hero__actions">
+                <a class="btn-logar btn-logar--yellow" href="@Model.CtaUrl" target="_blank" rel="noopener noreferrer">@Model.CtaText</a>
+            </div>
+        </div>
+        <div class="hero__media">
+            <img src="@Url.Content(Model.ImageSrc)" width="@Model.ImageWidth" height="@Model.ImageHeight" alt="@Model.ImageAlt" fetchpriority="high" />
+        </div>
+    </div>
+</section>

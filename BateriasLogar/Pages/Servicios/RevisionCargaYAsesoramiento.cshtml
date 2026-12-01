@@ -1,0 +1,41 @@
+@page "/servicios/revision-carga-y-asesoramiento"
+@model BateriasLogar.Pages.Servicios.RevisionCargaYAsesoramientoModel
+@{
+    ViewData["Title"] = "Revisión, carga de baterías y asesoramiento";
+    ViewData["Description"] = "Antes de cambiar la batería, la revisamos. Servicio de carga, revisión del alternador y del sistema de arranque, recepción de baterías usadas para reciclaje y asesoramiento honesto.";
+}
+
+<partial name="_PageHero" model="@(new PageHeroModel(
+    "Revisión y asesoramiento",
+    "No siempre necesitás una batería nueva. Primero revisamos, después te recomendamos.",
+    "En Baterías Logar creemos que una buena atención empieza por encontrar la solución correcta. Por eso ofrecemos revisión, servicio de carga, recepción de baterías usadas para reciclaje y asesoramiento sobre el sistema de arranque y carga de tu vehículo.",
+    "~/img/bateriauno.jpg", "Colocación de una batería en el vano motor de un vehículo", 600, 365,
+    "Consultar por una revisión", SiteInfo.WhatsAppUrl(SiteInfo.RevisionMessage)))" />
+
+<section class="section section--white" aria-labelledby="prestaciones">
+    <div class="container">
+        <span class="eyebrow">Qué hacemos</span>
+        <h2 id="prestaciones" class="section-title">Cuatro formas de ayudarte antes de comprar</h2>
+        <partial name="_ServiciosAsesoramiento" model="true" />
+    </div>
+</section>
+
+<section class="section section--gray" aria-labelledby="como-consultar">
+    <div class="container">
+        <span class="eyebrow">Cómo consultar</span>
+        <h2 id="como-consultar" class="section-title">Tres pasos simples</h2>
+        <ol class="steps">
+            <li>Escribinos por WhatsApp al <strong>@SiteInfo.WhatsAppDisplay</strong> y contanos qué le pasa a tu vehículo.</li>
+            <li>Indicanos la marca, el modelo y el año.</li>
+            <li>Evaluamos el estado de la batería y del sistema de carga y arranque, y te recomendamos la solución adecuada.</li>
+        </ol>
+        <p class="mt-3"><a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.BateriaNuevaMessage)" target="_blank" rel="noopener noreferrer">Necesito una batería nueva</a></p>
+    </div>
+</section>
+
+<partial name="_CtaBand" model="@(new CtaBandModel(
+    "Consultanos antes de cambiar la batería",
+    "Escribinos por WhatsApp y te orientamos.",
+    "Consultar por WhatsApp", SiteInfo.WhatsAppUrl(SiteInfo.RevisionMessage)))" />
+
+<partial name="_RelatedSolutions" />

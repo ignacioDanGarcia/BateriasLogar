@@ -1,0 +1,82 @@
+@page "/soluciones/industriales"
+@model BateriasLogar.Pages.Soluciones.IndustrialesModel
+@{
+    ViewData["Title"] = "Fabricación de baterías industriales a medida";
+    ViewData["Description"] = "Fabricación de baterías personalizadas y a medida para uso industrial, y baterías de tracción para autoelevadores, zorras eléctricas y apiladoras. Solicitá tu cotización.";
+}
+
+<partial name="_PageHero" model="@(new PageHeroModel(
+    "Industria",
+    "Fabricación de baterías industriales a medida",
+    "Fabricamos baterías personalizadas para aplicaciones industriales. La capacidad se dimensiona según la necesidad de cada equipo.",
+    "~/img/opt/traccion-800.jpg", "Batería de tracción industrial con el rótulo de Baterías Logar", 800, 576,
+    "Solicitar cotización", SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)))" />
+
+<section class="section section--white" aria-labelledby="soluciones-industriales">
+    <div class="container">
+        <span class="eyebrow">Soluciones industriales</span>
+        <h2 id="soluciones-industriales" class="section-title">Baterías pensadas para cada equipo</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Fabricación personalizada</h3>
+                    <p>Producimos baterías a medida de la aplicación. Contanos qué equipo necesitás alimentar y te asesoramos.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Tracción</h3>
+                    <p>Baterías de tracción para vehículos eléctricos, elaboradas con placas positivas tubulares.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="card-logar info-card">
+                    <h3>Estacionarias</h3>
+                    <p>También trabajamos con soluciones estacionarias, según la aplicación. Consultanos tu caso.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--dark" aria-labelledby="aplicaciones">
+    <div class="container split">
+        <div class="split__text">
+            <span class="eyebrow">Aplicaciones</span>
+            <h2 id="aplicaciones" class="section-title">Equipos que alimentamos</h2>
+            <ul class="check-list">
+                <li>Autoelevadores</li>
+                <li>Zorras eléctricas</li>
+                <li>Apiladoras</li>
+                <li>Escaleras eléctricas</li>
+            </ul>
+            <p>¿Tu equipo no está en la lista? Consultanos: evaluamos cada aplicación.</p>
+        </div>
+        <div class="split__text">
+            <span class="eyebrow">Para cotizar</span>
+            <h2 class="section-title">Datos que conviene enviarnos</h2>
+            <ol class="steps">
+                <li>Tipo de equipo y aplicación.</li>
+                <li>Características de la batería que usa actualmente.</li>
+                <li>Una foto del equipo o de la batería, si la tenés.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="section section--white">
+    <div class="container">
+        <div class="note-box">
+            <h2 class="h5">Fabricación industrial y venta de baterías estándar</h2>
+            <p class="mb-2">La fabricación a medida corresponde al segmento industrial. Para autos, camionetas y motos comercializamos baterías estándar.</p>
+            <a href="/soluciones/automotores">Ver baterías para automotores</a>
+        </div>
+    </div>
+</section>
+
+<partial name="_CtaBand" model="@(new CtaBandModel(
+    "Pedí tu cotización",
+    "Contanos qué equipo necesitás alimentar y te respondemos por WhatsApp.",
+    "Solicitar cotización", SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)))" />
+
+<partial name="_RelatedSolutions" />

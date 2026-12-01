@@ -1,0 +1,190 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Baterías para autos y motos y fabricación industrial a medida";
+    ViewData["Description"] = "Baterías Logar: baterías para autos, camionetas y motos, fabricación de baterías industriales a medida, tracción y ciclo profundo. Más de 60 años de experiencia e instalación a domicilio en GBA y CABA.";
+}
+
+    @section Head {
+        <partial name="_LocalBusinessJsonLd" />
+    }
+
+<section class="hero section--dark">
+    <div class="container hero__grid">
+        <div class="hero__text">
+            <span class="eyebrow">Más de 60 años de experiencia en el rubro</span>
+            <h1>Baterías para tu vehículo y soluciones industriales a medida</h1>
+            <p class="hero__lead">
+                Comercializamos baterías para autos, camionetas y motos, y fabricamos baterías personalizadas
+                para aplicaciones industriales. Además, instalamos a domicilio en Gran Buenos Aires y CABA.
+            </p>
+            <div class="hero__actions">
+                <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                <a class="btn-logar btn-logar--outline" href="#soluciones">Conocer soluciones</a>
+            </div>
+        </div>
+        <div class="hero__media">
+            <img src="~/img/opt/local-1000.jpg" width="1000" height="750" alt="Frente del local de Baterías Logar en Martínez" fetchpriority="high" />
+        </div>
+    </div>
+</section>
+
+<section class="section section--gray" id="revision" aria-labelledby="revision-titulo">
+    <div class="container">
+        <span class="eyebrow">Revisión y asesoramiento</span>
+        <h2 id="revision-titulo" class="section-title">No siempre necesitás una batería nueva. Primero revisamos, después te recomendamos.</h2>
+        <p class="section-lead">En Baterías Logar creemos que una buena atención empieza por encontrar la solución correcta. Por eso ofrecemos revisión, servicio de carga, recepción de baterías usadas para reciclaje y asesoramiento sobre el sistema de arranque y carga de tu vehículo.</p>
+        <partial name="_ServiciosAsesoramiento" model="false" />
+        <div class="service-actions">
+            <a class="btn-logar btn-logar--red" href="@SiteInfo.WhatsAppUrl(SiteInfo.RevisionMessage)" target="_blank" rel="noopener noreferrer">Consultar por una revisión</a>
+            <a class="btn-logar btn-logar--red" href="@SiteInfo.WhatsAppUrl(SiteInfo.CargaMessage)" target="_blank" rel="noopener noreferrer">Consultar por el servicio de carga</a>
+            <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.BateriaNuevaMessage)" target="_blank" rel="noopener noreferrer">Necesito una batería nueva</a>
+            <a class="btn-logar btn-logar--outline" href="/servicios/revision-carga-y-asesoramiento">Conocer estos servicios</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--white" id="soluciones" aria-labelledby="soluciones-titulo">
+    <div class="container">
+        <span class="eyebrow">Soluciones</span>
+        <h2 id="soluciones-titulo" class="section-title">Encontrá la batería que necesitás</h2>
+        <p class="section-lead">Elegí según tu vehículo o tu equipo y consultanos por WhatsApp.</p>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar solution-card">
+                    <img src="~/img/bateriauno.jpg" width="600" height="365" loading="lazy" alt="Colocación de una batería en el vano motor de un vehículo" />
+                    <div class="solution-card__body">
+                        <h3>Automotores y camionetas</h3>
+                        <p>Baterías estándar para autos, camionetas y otros vehículos, con asesoramiento para elegir la adecuada.</p>
+                        <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.AutomotorMessage)" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                        <a class="solution-card__link" href="/soluciones/automotores">Conocer soluciones</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar solution-card">
+                    <img src="~/img/opt/categorias-800.jpg" width="800" height="609" loading="lazy" alt="Estantes con baterías para motocicletas y otros vehículos en el local" />
+                    <div class="solution-card__body">
+                        <h3>Motocicletas</h3>
+                        <p>Baterías para motos, disponibles para consultar en el local o por WhatsApp.</p>
+                        <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.MotoMessage)" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                        <a class="solution-card__link" href="/soluciones/motocicletas">Conocer soluciones</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar solution-card">
+                    <img src="~/img/opt/traccion-800.jpg" width="800" height="576" loading="lazy" alt="Batería de tracción industrial con el rótulo de Baterías Logar" />
+                    <div class="solution-card__body">
+                        <h3>Tracción y estacionarias</h3>
+                        <p>Baterías industriales para autoelevadores, zorras eléctricas, apiladoras y otros equipos.</p>
+                        <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)" target="_blank" rel="noopener noreferrer">Solicitar cotización</a>
+                                                <a class="solution-card__link" href="/soluciones/industriales">Conocer soluciones</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="card-logar solution-card">
+                    <img src="~/img/opt/cicloprofundo-800.jpg" width="800" height="513" loading="lazy" alt="Batería de ciclo profundo con el rótulo de Baterías Logar" />
+                    <div class="solution-card__body">
+                        <h3>Ciclo profundo</h3>
+                        <p>Para embarcaciones, carros de golf, lavadoras de piso y aplicaciones de energía solar y eólica.</p>
+                        <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)" target="_blank" rel="noopener noreferrer">Solicitar cotización</a>
+                                                <a class="solution-card__link" href="/soluciones/ciclo-profundo">Conocer soluciones</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--dark" id="fabricacion" aria-labelledby="fabricacion-titulo">
+    <div class="container split">
+        <div class="split__media">
+            <img src="~/img/opt/traccion-800.jpg" width="800" height="576" loading="lazy" alt="Batería industrial fabricada por Baterías Logar" />
+        </div>
+        <div class="split__text">
+            <span class="eyebrow">Industria</span>
+            <h2 id="fabricacion-titulo" class="section-title">Fabricación de baterías personalizadas y a medida</h2>
+            <p>
+                Para el segmento industrial fabricamos baterías a medida de cada aplicación. La capacidad se
+                dimensiona según la necesidad del equipo, y trabajamos con soluciones de tracción,
+                estacionarias y de ciclo profundo.
+            </p>
+            <ul class="check-list">
+                <li>Autoelevadores, zorras eléctricas y apiladoras</li>
+                <li>Escaleras eléctricas y lavadoras de piso</li>
+                <li>Embarcaciones y carros de golf</li>
+                <li>Energía solar y eólica</li>
+            </ul>
+            <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl(SiteInfo.IndustrialMessage)" target="_blank" rel="noopener noreferrer">Solicitar cotización</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--yellow" id="instalacion" aria-labelledby="instalacion-titulo">
+    <div class="container split split--center">
+        <div class="split__text">
+            <span class="eyebrow">Servicio</span>
+            <h2 id="instalacion-titulo" class="section-title">Instalación a domicilio en Gran Buenos Aires y CABA</h2>
+            <p>
+                Si no podés acercarte, consultanos por la instalación de tu batería a domicilio.
+                Indicanos tu localidad y te confirmamos si llegamos a tu zona.
+            </p>
+            <a class="btn-logar btn-logar--outline" href="/servicios/instalacion-a-domicilio">Conocer el servicio</a>
+        </div>
+        <div class="split__action">
+            <a class="btn-logar btn-logar--red" href="@SiteInfo.WhatsAppUrl(SiteInfo.InstalacionMessage)" target="_blank" rel="noopener noreferrer">Consultar instalación</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--gray" id="trayectoria" aria-labelledby="trayectoria-titulo">
+    <div class="container split split--center">
+        <div class="trayectoria__badge" aria-hidden="true">
+            <span class="trayectoria__number">+60</span>
+            <span class="trayectoria__label">años de experiencia</span>
+        </div>
+        <div class="split__text">
+            <span class="eyebrow">Trayectoria</span>
+            <h2 id="trayectoria-titulo" class="section-title">Más de 60 años en el rubro de las baterías</h2>
+            <p>
+                Baterías Logar tiene más de seis décadas de experiencia en el rubro. Atendemos a particulares
+                y a empresas, y trabajamos en conjunto con
+                <a href="@SiteInfo.MitoUrl" target="_blank" rel="noopener noreferrer">Baterías Mito</a>.
+            </p>
+            <a class="btn-logar btn-logar--outline" href="/empresa">Conocer la empresa</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--dark" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="container contact-block">
+        <div>
+            <span class="eyebrow">Contacto</span>
+            <h2 id="contacto-titulo" class="section-title">Consultanos o visitanos en el local</h2>
+            <div class="hero__actions">
+                <a class="btn-logar btn-logar--yellow" href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                <a class="btn-logar btn-logar--outline" href="@SiteInfo.EmailUrl">Escribir por email</a>
+            </div>
+            <p class="contact-block__data">
+                WhatsApp: <a href="@SiteInfo.WhatsAppUrl()" target="_blank" rel="noopener noreferrer">@SiteInfo.WhatsAppDisplay</a><br />
+                Email: <a href="@SiteInfo.EmailUrl">@SiteInfo.Email</a>
+            </p>
+        </div>
+        <div>
+            <h3 class="contact-block__subtitle">Local</h3>
+            <p>@SiteInfo.Address</p>
+            <p><a href="/contacto">Ver datos de contacto</a></p>
+            <h3 class="contact-block__subtitle">Horarios</h3>
+            <dl class="hours">
+                @foreach (var (days, hours) in SiteInfo.Hours)
+                {
+                    <dt>@days</dt>
+                    <dd>@hours</dd>
+                }
+            </dl>
+        </div>
+    </div>
+</section>
